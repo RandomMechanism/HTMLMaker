@@ -1,0 +1,125 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ HTML生成器 - API文档</title>
+    <style>
+        .content {
+            margin: 0 auto;
+            max-width: 800px;
+        }
+
+        h1 {
+            color: #0000a0;
+        }
+
+        code {
+            font-family: consolas, "courier new", "lucida console";
+            color: #400080;
+        }
+
+        @media (max-width: 840px) {
+            body {
+                padding: 0 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <h1>C++ HTML生成器 - API文档</h1>
+        <h2>概述</h2>
+        <p>这是C++ HTML生成器的API文档，提供了详细的类和函数说明。</p>
+        <hr>
+        <h2>类列表</h2>
+        <ul>
+            <li>
+                <a href="#node-class">Node</a>（抽象）
+                <ul>
+                    <li><a href="#text-node-class">TextNode</a></li>
+                    <li><a href="#html-element-class">HtmlElement</a></li>
+                </ul>
+            </li>
+            <li><a href="#document-class">Document</a></li>
+            <li><a href="#node-type-class">NodeType</a>（枚举）</li>
+        </ul>
+        <hr>
+        <h2 id="node-class"><code>Node</code> 类</h2>
+        <p><code>Node</code>类是HTML生成器的基础类，表示HTML文档中的一个节点。</p>
+        <p>这个类是抽象的，不能直接实例化。</p>
+        <p>它有两个派生类：<a href="#text-node-class">TextNode</a>和<a href="#html-element-class">HtmlElement</a>。</p>
+        <h3>成员函数</h3>
+        <ul>
+            <li><code>virtual std::string toString() = 0;</code> - 将节点转换为字符串表示。</li>
+            <li><code>virtual NodeType getType() = 0;</code> - 获取节点类型。</li>
+            <li><code>virtual ~Node() = default;</code> - 虚析构函数。</li>
+        </ul>
+        <hr>
+        <h2 id="text-node-class"><code>TextNode</code> 类</h2>
+        <p><code>TextNode</code>类表示HTML文档中的文本节点。</p>
+        <h3>成员函数</h3>
+        <ul>
+            <li><code>TextNode(std::string& content);</code> - 构造函数，接受文本内容。</li>
+            <li><code>std::string toString() override;</code> - 将文本节点转换为字符串表示。</li>
+            <li><code>NodeType getType() override;</code> - 获取节点类型。</li>
+        </ul>
+        <h3>成员变量</h3>
+        <ul>
+            <li><code>std::string content;</code> - 文本内容。</li>
+        </ul>
+        <hr>
+        <h2 id="html-element-class"><code>HtmlElement</code> 类</h2>
+        <p><code>HtmlElement</code>类表示HTML文档中的元素节点。</p>
+        <h3>成员函数</h3>
+        <ul>
+            <li><code>HtmlElement(std::string type);</code> - 构造函数，接受元素标签。</li>
+            <li><code>HtmlElement(std::string type, std::string content);</code> - 构造函数，接受元素标签和内容。</li>
+            <li><code>HtmlElement(std::string type, std::string content, HtmlElement &father);</code> - 构造函数，接受元素标签、内容和父元素引用。</li>
+            <li><code>HtmlElement(std::string type, HtmlElement &father);</code> - 构造函数，接受元素标签和父元素引用。</li>
+            <li><code>std::string toString() override;</code> - 将元素节点转换为字符串表示。</li>
+            <li><code>NodeType getType() override;</code> - 获取节点类型。</li>
+            <li><code>HtmlElement &addAttribute(std::string& key, std::string& value);</code> - 添加属性到元素节点。</li>
+            <li><code>HtmlElement &addAttribute(std::string& key);</code> - 添加属性到元素节点，属性值为空字符串。</li>
+            <li><code>HtmlElement &addContent(std::string& content);</code> - 添加内容到元素节点。</li>
+            <li><code>HtmlElement &clearContent();</code> - 清空元素节点的内容。</li>
+            <li><code>HtmlElement &addChild(HtmlElement &child);</code> - 向元素节点添加子节点。</li>
+            <li><code>HtmlElement &setFather(HtmlElement &father);</code> - 设置元素节点的父节点。</li>
+            <li><code>bool isEmpty();</code> - 检查元素节点是否为空。</li>
+        </ul>
+        <h3>成员变量</h3>
+        <ul>
+            <li><code>std::string type;</code> - 元素标签。</li>
+            <li><code>std::vector&lt;Node*&gt; children;</code> - 子节点列表。</li>
+        </ul>
+        <hr>
+        <h2 id="document-class"><code>Document</code> 类</h2>
+        <p><code>Document</code>类表示整个HTML文档。</p>
+        <h3>成员函数</h3>
+        <ul>
+            <li><code>Document();</code> - 构造函数，初始化HTML文档。</li>
+            <li><code>std::string toString() const;</code> - 将整个HTML文档转换为字符串表示。</li>
+            <li><code>Document& setTitle(std::string& title);</code> - 设置HTML文档的标题。</li>
+            <li><code>HtmlElement* body();</code> - 获取HTML文档的&lt;body&gt;元素。</li>
+            <li><code>HtmlElement* head();</code> - 获取HTML文档的&lt;head&gt;元素。</li>
+        </ul>
+        <h3>成员变量</h3>
+        <ul>
+            <li><code>HtmlElement *root;</code> - HTML文档的根元素。</li>
+        </ul>
+        <hr>
+        <h2 id="node-type-class"><code>NodeType</code> 枚举</h2>
+        <p><code>NodeType</code>枚举定义了HTML节点的类型。</p>
+        <ul>
+            <li><code>NodeType::TEXT_NODE</code> - 文本节点类型。</li>
+            <li><code>NodeType::HTML_ELEMENT</code> - 元素节点类型。</li>
+        </ul>
+    </div>
+</body>
+
+</html>
